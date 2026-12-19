@@ -14,7 +14,7 @@
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body { margin: 0; min-height: 100vh; background: var(--charcoal); color: var(--text); }
+body { margin: 0; min-height: 100vh; background: var(--charcoal); color: var(--text); container: page / inline-size; }
 button, input, textarea, select { font: inherit; }
 button, select, input { border: 1px solid var(--rule); background: var(--panel); color: var(--text); padding: .65rem .8rem; }
 button { cursor: pointer; }
@@ -63,7 +63,7 @@ textarea { width: 100%; min-height: 38vh; margin: 1rem 0; resize: vertical; bord
 .metric { border-left: .2rem solid var(--green); padding: .5rem; background: var(--panel); font-size: .75rem; }
 .metric strong { display: block; font-size: 1.15rem; }
 .finding-list, .diff ol { padding-left: 1.2rem; }
-.finding-list li { margin: .5rem 0; line-height: 1.4; font-size: .76rem; }
+.finding-list li { margin: .5rem 0; line-height: 1.4; font-size: .76rem; overflow-wrap: anywhere; }
 .secret { color: var(--red); }
 .information { color: var(--yellow); }
 .visible-preview { max-height: 10rem; overflow: auto; padding: .7rem; background: #111416; border: 1px solid var(--rule); white-space: pre-wrap; overflow-wrap: anywhere; font: .72rem/1.5 ui-monospace, monospace; }
@@ -91,4 +91,15 @@ button.danger { background: var(--red); border-color: var(--red); color: #1c0f0c
   .masthead > p { display: none; }
   .workbench { display: block; }
   .text-pane + .text-pane { border-left: 0; border-top: 1px solid var(--rule); }
+}
+/* Large text on a narrow screen leaves less than 19rem of width. Rows that sit side by side at normal sizes
+   then wrap, so nothing pushes the page wider than the screen. */
+@container page (width < 19rem) {
+  .masthead { flex-wrap: wrap; gap: .75rem 1rem; }
+  .masthead, .recipe-rail, .text-pane { padding-inline: .75rem; }
+  .pane-heading { flex-wrap: wrap; gap: .5rem 1rem; }
+  .inspection-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.5rem), 1fr)); }
+  .app-dialog { padding: 1rem; }
+  .app-dialog h2 { margin-bottom: .5rem; }
+  .app-dialog p { margin-bottom: 1rem; }
 }
