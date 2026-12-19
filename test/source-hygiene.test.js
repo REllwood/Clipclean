@@ -32,3 +32,14 @@ test('source files spell invisible characters as escape sequences', () => {
   }
   assert.deepEqual(problems, []);
 });
+
+test('the web app confirms in its own dialog, never with browser alert, confirm or prompt', () => {
+  const browserDialog = /(?<![\w$])(?:(?:window|globalThis|self)\.)?(?:alert|confirm|prompt)\s*\(/u;
+  const problems = [];
+  for (const path of [join(repository, 'index.html'), ...sourceFiles(join(repository, 'src'))]) {
+    readFileSync(path, 'utf8').split('\n').forEach((line, index) => {
+      if (browserDialog.test(line)) problems.push(`${relative(repository, path)}:${index + 1}`);
+    });
+  }
+  assert.deepEqual(problems, []);
+});

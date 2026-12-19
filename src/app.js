@@ -24,6 +24,13 @@ const elements = {
   status: document.querySelector('#job-status'),
   cancel: document.querySelector('#cancel-job')
 };
+const confirmation = {
+  dialog: document.querySelector('#confirm-dialog'),
+  title: document.querySelector('#confirm-title'),
+  message: document.querySelector('#confirm-message'),
+  cancel: document.querySelector('#confirm-cancel'),
+  accept: document.querySelector('#confirm-accept')
+};
 
 let customRecipes = [];
 // Stored entries that could not be validated are kept as they are, so saving never discards them.
@@ -74,6 +81,21 @@ async function runJob(label, work, options = {}) {
 
 function plural(count, singular, pluralForm = `${singular}s`) {
   return `${count.toLocaleString('en-AU')} ${count === 1 ? singular : pluralForm}`;
+}
+
+// Every confirmation uses this modal dialog, never the browser's own. It keeps focus inside, starts on Cancel,
+// and Escape, Cancel or a click outside it all cancel. Resolves to true only when the action is confirmed.
+function confirmAction({ title, message, confirmLabel }) {
+  const { dialog } = confirmation;
+  confirmation.title.textContent = title;
+  confirmation.message.textContent = message;
+  confirmation.accept.textContent = confirmLabel;
+  dialog.returnValue = '';
+  dialog.showModal();
+  confirmation.cancel.focus();
+  return new Promise((resolve) => {
+    dialog.addEventListener('close', () => resolve(dialog.returnValue === 'confirm'), { once: true });
+  });
 }
 
 function suppliedText() {
@@ -409,19 +431,35 @@ document.querySelector('#save-recipe').addEventListener('click', () => {
     setStatus(`Recipe could not be saved: ${error.message}`);
   }
 });
-elements.deleteRecipe.addEventListener('click', () => {
+elements.deleteRecipe.addEventListener('click', async () => {
   const recipe = customRecipes.find(({ id }) => id === elements.recipe.value);
-  if (!recipe || !window.confirm(`Delete the local recipe “${recipe.name}”?`)) return;
+  if (!recipe) return;
+  const confirmed = await confirmAction({
+    title: 'Delete this local recipe?',
+    message: `“${recipe.name}” will be removed from this browser. This cannot be undone.`,
+    confirmLabel: 'Delete recipe'
+  });
+  if (!confirmed) return;
   try {
     const recipes = customRecipes.filter((item) => item !== recipe);
     storeRecipes(recipes);
     customRecipes = recipes;
     renderRecipeOptions();
     elements.copy.disabled = true;
+    // The delete button is now hidden, so focus moves to the recipe list instead of being lost.
+    elements.recipe.focus();
     setStatus(`Local recipe “${recipe.name}” deleted. Inspect again before copying.`);
   } catch (error) {
     setStatus(`Recipe could not be deleted: ${error.message}`);
   }
+});
+confirmation.cancel.addEventListener('click', () => confirmation.dialog.close('cancel'));
+confirmation.accept.addEventListener('click', () => confirmation.dialog.close('confirm'));
+confirmation.dialog.addEventListener('click', (event) => {
+  // Clicks on the backdrop are delivered to the dialog itself, outside its box.
+  if (event.target !== confirmation.dialog) return;
+  const box = confirmation.dialog.getBoundingClientRect();
+  if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) confirmation.dialog.close('cancel');
 });
 elements.copy.addEventListener('click', async () => {
   const recipe = currentRecipe();

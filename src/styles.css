@@ -76,6 +76,12 @@ textarea { width: 100%; min-height: 38vh; margin: 1rem 0; resize: vertical; bord
 .before-after { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
 .before-after pre::before { content: attr(aria-label); display: block; margin-bottom: .3rem; color: var(--muted); font: 700 .6rem ui-sans-serif, system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase; }
 .before-after pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 8rem; overflow: auto; background: #111416; padding: .5rem; font-size: .68rem; }
+.app-dialog { width: min(28rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); overflow: auto; padding: 1.4rem; border: 1px solid var(--rule); border-top: .25rem solid var(--red); background: var(--panel); color: var(--text); }
+.app-dialog::backdrop { background: rgb(10 12 14 / .72); }
+.app-dialog h2 { margin: 0 0 .75rem; font: 700 1.2rem ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+.app-dialog p { margin: 0 0 1.25rem; color: var(--muted); font-size: .85rem; line-height: 1.5; overflow-wrap: anywhere; }
+.dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .6rem; }
+button.danger { background: var(--red); border-color: var(--red); color: #1c0f0c; font-weight: 800; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 @media (max-width: 900px) {
   main { display: block; }
