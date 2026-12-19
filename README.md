@@ -36,7 +36,7 @@ cd Clipclean
 npm start
 ```
 
-Open http://127.0.0.1:4176 and paste something in, or choose **Load synthetic release note**. You can also open or drop a text file; `fixtures/release-note.txt` is a good messy example.
+Open http://127.0.0.1:4176 and paste something in, or choose **Load synthetic release note**. You can also open or drop a text file. `fixtures/release-note.txt` is a good messy example.
 
 The server only listens on 127.0.0.1, serves nothing but the app's own files, and the page's content security policy blocks every network request, so text you paste never leaves your machine. Use `npm start -- --port 8080` (or the `PORT` environment variable) to choose another port.
 
@@ -78,7 +78,7 @@ In the web app you can build your own recipe from any of the rules. Only its nam
 
 - Inputs are limited to 500,000 characters, and each kind of finding lists at most 1,000 records (the rest are counted).
 - Pattern checks can produce false positives and can miss secrets or harmful instructions. Treat the report as a prompt to look, not a guarantee.
-- Browser text boxes turn carriage returns into line feeds. Clipclean keeps the exact original when a paste replaces the whole box or when you open or drop a file; once you edit the text in the box, the box's version is used.
+- Browser text boxes turn carriage returns into line feeds. Clipclean keeps the exact original when a paste replaces the whole box or when you open or drop a file. Once you edit the text in the box, the box's version is used.
 
 ## Status
 
@@ -91,7 +91,7 @@ npm test        # all tests
 npm run check   # tests plus syntax checks
 ```
 
-The engine is `src/core.js`, which has no dependencies and runs unchanged in the browser and in Node. `src/app.js` is the web interface, `src/cli.js` the command line and `server.mjs` the local development server. Tests live in `test/` and use the built-in Node test runner. Source files must spell invisible characters as escape sequences; a test enforces this.
+The engine is `src/core.js`, which has no dependencies and runs unchanged in the browser and in Node. `src/app.js` is the web interface, `src/cli.js` the command line and `server.mjs` the local development server. Tests live in `test/` and use the built-in Node test runner. Source files must spell invisible characters as escape sequences, and a test enforces this.
 
 ## Licence
 

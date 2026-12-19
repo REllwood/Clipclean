@@ -84,7 +84,7 @@ test('port problems are explained instead of crashing', async (t) => {
   assert.match(busy.stderr, /already in use/);
   assert.doesNotMatch(busy.stderr, /node:events|Unhandled/);
 
-  for (const argumentsList of [['--port', 'abc'], ['--port=70000'], ['--port', '-1'], ['--verbose']]) {
+  for (const argumentsList of [['--port', 'abc'], ['--port=70000'], ['--port', '-1'], ['--port'], ['--verbose']]) {
     const invalid = spawnSync(process.execPath, [serverPath, ...argumentsList], { encoding: 'utf8', timeout: 10_000 });
     assert.equal(invalid.status, 2, argumentsList.join(' '));
   }

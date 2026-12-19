@@ -47,6 +47,7 @@ function requestedPort() {
       value = argumentsList[index + 1];
       source = '--port';
       index += 1;
+      if (value === undefined) fail('--port needs a value. Usage: node server.mjs [--port <number>]');
     } else if (argument.startsWith('--port=')) {
       value = argument.slice('--port='.length);
       source = '--port';
